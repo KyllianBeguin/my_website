@@ -6,6 +6,11 @@
 	<title>Mon CV</title>
 	<meta name="description" content="Kyllian Beguin, Data Engineer : pipelines de données, qualité des données, DataOps, Azure, Python.">
 	<link rel="stylesheet" href="../assets/css/main.css">
+	<style>
+		/* Popups (native <dialog>), styled to match the .box look of main.css */
+		.box > dialog.box { background: #fff; color: #a2a2a2; max-width: 40em; width: calc(100% - 3em); margin: auto; height: fit-content; max-height: calc(100% - 3em); overflow-y: auto; }
+		.box > dialog.box::backdrop { background: rgba(31, 24, 21, 0.7); }
+	</style>
 </head>
 <body>
 
@@ -47,11 +52,6 @@
 	<div id="main">
 
 		<!-- Expériences -->
-		<section id="export_pdf_up">
-			<ul class="actions">
-				<li><a href="../assets/CV-KyllianBeguin.pdf" class="button">Version pdf</a></li>
-			</ul>
-		</section>
 		<section id="experiences">
 			<header class="major">
 				<h2>Expériences</h2>
@@ -66,6 +66,23 @@
 					<li>Collecte de données de fiches de bonnes pratiques de gestion du numérique pour réduire son impact environnemental.</li>
 					<li>Structuration de ces données en une taxonomie.</li>
 				</ul>
+
+				<button type="button" class="button small" data-popup="popup-chercheur">En savoir plus</button>
+				<dialog id="popup-chercheur" class="box">
+					<header>
+						<h3>Chercheur en informatique junior</h3>
+						<p>Néosoft Services et Laboratoire d’Informatique de Grenoble · 2025 – 2026</p>
+					</header>
+					<p>Mon travail doctoral portait sur l'analyse environnementale des données au cours de leur cycle de vie dans le contexte des systèmes d'information. Il a été encadré par : <a href=https://www.linkedin.com/in/claudia-roncancio-6187375/>Claudia Roncancio</a>, <a href=https://www.linkedin.com/in/mariocortescornax/>Mario Cortes-Cornax</a>, et <a href=https://www.linkedin.com/in/nicolas-huche-601b7088/>Nicolas Huche</a>.</p>
+					<p>Cette aventure aura duré un peu plus d'une année. Elle s'est terminée pour cause de multiples crises d'angoisse et afin d'accueillir l'arrivée de mon fils dans les meilleures conditions.</p>
+					<p>Durant cette année, j'ai principalement lu de la littérature scientifique à propos de la matérialité du numérique et des différentes méthodes d'analyse environnementale de cette matérialité. Le sujet principal de cette littérature a été la compréhension de la méthode d'Analyse de Cycle de Vie (ACV) et de son utilisation dans l'analyse de systèmes d'information. J'ai également présenté le début de ces travaux lors de la conférence InforSID de 2025, au cours du « Forum Jeunes Chercheuses et Jeunes Chercheurs » (Plus d'information sur <a href=https://www.neosoft.fr/nos-publications/blog-tech/retour-sur-inforsid-2025/>cet article</a> que j'avais écrit pour l'occasion).</p>
+					<p>Cette première année a aussi été l'occasion de réaliser un début de synthèse des différentes actions, gravitant autour des données, à mettre en place dans un système d'information afin d'en réduire, anticiper et analyser l'impact environnemental. Parmis les ressources utilisées, j'ai nottamment pus analyser le <a href=https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/>RGESN</a>, mais aussi le <a href=https://librairie.ademe.fr/economie-circulaire-et-dechets/6649-referentiel-par-categorie-de-produit-rcp-des-systemes-d-information.html>RCP des SI</a>. Ces actions ont été ensuite associées à des catégories afin de mieux les comprendre. Cette synthèse a été reprise par deux stagiaires qui ont agi sur la partie collecte des actions et structuration du modèle de données d'une base de données.</p>
+					<p>Un autre travail a été de mieux comprendre les outils d'analyse environnementale du numérique. Cela comprend des sondes, mais aussi des bases de données de profilage environnemental d'appareils électroniques. Ce travail a également été l'occasion pour moi d'entamer une taxonomie des catégories. Par exemple : <code>Sonde > [Physique | Logicielle]</code> </p>
+					<p></p>
+					<p></p>
+					<p>Cette expérience fut très enrichissante et je ne regrette pas de l'avoir lancée. Le sujet est passionnant !</p>
+					<button type="button" class="button small" data-close>Fermer</button>
+				</dialog>
 			</article>
 
 			<article class="box">
@@ -97,6 +114,17 @@
 					<li>Développement et cadrage de Proofs of Concept d’outils et de démarches pour le traitement de données.</li>
 					<li>Création de la formation « IA au service de la Data ».</li>
 				</ul>
+
+				<button type="button" class="button small" data-popup="popup-data-engineer">En savoir plus</button>
+				<dialog id="popup-data-engineer" class="box">
+					<header>
+						<h3>Data engineer junior</h3>
+						<p>Néosoft Services · 2021 – 2024 (alternance)</p>
+					</header>
+					<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+					<p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+					<button type="button" class="button small" data-close>Fermer</button>
+				</dialog>
 			</article>
 		</section>
 
@@ -201,11 +229,20 @@
 		</section>
 
 	</div>
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.poptrox.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+
+	<script>
+		// Open a popup from its button
+		document.querySelectorAll('[data-popup]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				document.getElementById(btn.dataset.popup).showModal();
+			});
+		});
+		// Close with the "Fermer" button or by clicking outside the box
+		document.querySelectorAll('dialog').forEach(function (dlg) {
+			dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+			dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+		});
+	</script>
+
 </body>
 </html>
